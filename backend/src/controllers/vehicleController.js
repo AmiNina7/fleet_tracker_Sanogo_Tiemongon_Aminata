@@ -20,8 +20,8 @@ const getOne = async (req, res) => {
 
 const create = async (req, res) => {
   try {
-    const { name, plate } = req.body;
-    const vehicle = await vehicleService.create(name, plate);
+    const { name, plate, driver_name, type, color } = req.body;
+    const vehicle = await vehicleService.create(name, plate, driver_name, type, color);
     res.status(201).json(vehicle);
   } catch (error) {
     res.status(500).json({ message: error.message });
@@ -30,8 +30,8 @@ const create = async (req, res) => {
 
 const update = async (req, res) => {
   try {
-    const { name, plate, status } = req.body;
-    const vehicle = await vehicleService.update(req.params.id, name, plate, status);
+    const { name, plate, status, driver_name, type, color } = req.body;
+    const vehicle = await vehicleService.update(req.params.id, name, plate, status, driver_name, type, color);
     res.json(vehicle);
   } catch (error) {
     res.status(500).json({ message: error.message });

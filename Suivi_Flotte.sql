@@ -2,12 +2,12 @@
 -- PostgreSQL database dump
 --
 
-\restrict 66TBYjH27ifYNoDSuzXj1CFx62XJpLDFYMiBbKWafS7TZhjAiWx7lNfO9RnUFi5
+\restrict H9v9WPCiPCaLDilg0yjg7WPqsII4SjR3BzIdjy5lJ1wFCJOUcEnk85EuIt6B41V
 
 -- Dumped from database version 18.3
 -- Dumped by pg_dump version 18.3
 
--- Started on 2026-03-03 20:56:44
+-- Started on 2026-03-03 23:30:33
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -132,7 +132,10 @@ CREATE TABLE public.vehicles (
     name character varying(100) NOT NULL,
     plate character varying(20) NOT NULL,
     status character varying(20) DEFAULT 'active'::character varying,
-    created_at timestamp without time zone DEFAULT now()
+    created_at timestamp without time zone DEFAULT now(),
+    type character varying(50),
+    color character varying(50),
+    driver_name character varying(100)
 );
 
 
@@ -208,6 +211,9 @@ COPY public.positions (id, vehicle_id, location, recorded_at) FROM stdin;
 16	33	0101000020E6100000A4703D0AD7A30240AE47E17A146E4840	2026-03-03 20:31:26.279548
 17	33	0101000020E6100000A4703D0AD7A30240AE47E17A146E4840	2026-03-03 20:31:43.001976
 18	35	0101000020E61000002DB29DEFA7C60240545227A089704840	2026-03-03 20:34:42.841801
+20	39	0101000020E610000000000000000008400000000000004840	2026-03-03 23:25:16.021056
+21	38	0101000020E610000000000000000008400000000000004840	2026-03-03 23:26:07.859511
+22	39	0101000020E610000000000000000008400000000000004840	2026-03-03 23:26:21.821111
 \.
 
 
@@ -238,13 +244,17 @@ COPY public.users (id, username, password, created_at) FROM stdin;
 -- Data for Name: vehicles; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-COPY public.vehicles (id, name, plate, status, created_at) FROM stdin;
-23	Renault Clio	AB-123-CD	active	2026-03-03 20:19:35.000423
-31	Peugeot 208	XY-456-EF	active	2026-03-03 20:23:00.25805
-32	BMW Serie 3	GH-789-IJ	active	2026-03-03 20:23:31.208154
-33	Mercedes Classe C	KL-012-MN	active	2026-03-03 20:24:02.399677
-34	Toyota Corolla	OP-345-QR	active	2026-03-03 20:24:36.291116
-35	Volkswagen Golf	ST-678-UV	active	2026-03-03 20:24:56.110354
+COPY public.vehicles (id, name, plate, status, created_at, type, color, driver_name) FROM stdin;
+31	Peugeot 208	XY-456-EF	active	2026-03-03 20:23:00.25805	Citadine	Blanche	Marie Martin
+32	BMW Serie 3	GH-789-IJ	active	2026-03-03 20:23:31.208154	Berline	Noire	Pierre Bernard
+33	Mercedes Classe C	KL-012-MN	active	2026-03-03 20:24:02.399677	Berline	Grise	Sophie Durand
+34	Toyota Corolla	OP-345-QR	active	2026-03-03 20:24:36.291116	Berline	Bleue	Lucas Moreau
+35	Volkswagen Golf	ST-678-UV	active	2026-03-03 20:24:56.110354	Compacte	Verte	Emma Petit
+23	Renault Clio	AB-123-CD	active	2026-03-03 20:19:35.000423	Berline	Rouge	Jean Dupont
+36	rang over	AB-124-CD	stopped	2026-03-03 22:14:00.332347	\N	\N	\N
+38	Ford Focus	AB-234-CD	active	2026-03-03 22:58:29.210968	\N	\N	\N
+40	adjin	AB-345-GT	active	2026-03-03 23:24:02.771627	Moto	Bleu	Sanogo Mamadou
+39	Nissan Qashqai	TY-567-UI	\N	2026-03-03 23:23:33.431614	\N	\N	stopped
 \.
 
 
@@ -254,7 +264,7 @@ COPY public.vehicles (id, name, plate, status, created_at) FROM stdin;
 -- Name: positions_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.positions_id_seq', 18, true);
+SELECT pg_catalog.setval('public.positions_id_seq', 22, true);
 
 
 --
@@ -272,7 +282,7 @@ SELECT pg_catalog.setval('public.users_id_seq', 1, true);
 -- Name: vehicles_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.vehicles_id_seq', 35, true);
+SELECT pg_catalog.setval('public.vehicles_id_seq', 40, true);
 
 
 --
@@ -353,11 +363,11 @@ ALTER TABLE ONLY public.positions
     ADD CONSTRAINT positions_vehicle_id_fkey FOREIGN KEY (vehicle_id) REFERENCES public.vehicles(id) ON DELETE CASCADE;
 
 
--- Completed on 2026-03-03 20:56:46
+-- Completed on 2026-03-03 23:30:34
 
 --
 -- PostgreSQL database dump complete
 --
 
-\unrestrict 66TBYjH27ifYNoDSuzXj1CFx62XJpLDFYMiBbKWafS7TZhjAiWx7lNfO9RnUFi5
+\unrestrict H9v9WPCiPCaLDilg0yjg7WPqsII4SjR3BzIdjy5lJ1wFCJOUcEnk85EuIt6B41V
 
