@@ -54,7 +54,7 @@ function Dashboard() {
   const handleAddPosition = async () => {
     if (!selectedVehicle || !lat || !lng) return alert('Sélectionne un véhicule et entre des coordonnées !')
     await addPosition({ vehicle_id: selectedVehicle.id, latitude: parseFloat(lat), longitude: parseFloat(lng) })
-    alert('Position ajoutée ✅')
+    alert('Position ajoutée avec succès !')
   }
 
   const handleGetHistory = async (vehicle) => {
@@ -84,7 +84,7 @@ function Dashboard() {
     <div style={styles.container}>
       {/* Header */}
       <div style={styles.header}>
-        <h1 style={styles.headerTitle}>🚗 Fleet Tracker</h1>
+        <h1 style={styles.headerTitle}>Fleet Tracker</h1>
         <button style={styles.logoutBtn} onClick={handleLogout}>Déconnexion</button>
       </div>
 
@@ -99,7 +99,7 @@ function Dashboard() {
                 style={{ ...styles.tab, ...(activeTab === tab ? styles.activeTab : {}) }}
                 onClick={() => setActiveTab(tab)}
               >
-                {tab === 'vehicles' ? '🚗 Véhicules' : tab === 'position' ? '📍 Position' : '🔍 Recherche'}
+                {tab === 'vehicles' ? 'Véhicules' : tab === 'position' ? ' Position' : '🔍 Recherche'}
               </button>
             ))}
           </div>
